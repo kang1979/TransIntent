@@ -1,0 +1,49 @@
+name: CI
+
+# 회귀 자동 차단 게이트. 로컬 scripts/gates.sh를 그대로 PR 게이트로 승격한다.
+# MOCK_LLM=1 — OPENAI_API_KEY 없이 결정적 목으로 typecheck→lint→build→test 전부 통과.
+# (워크플로 파일과 scripts/gates.sh는 같은 브랜치 계보에 공존하므로 ref 일관성 보장.)
+on:
+  push:
+    branches: ["main", "dev", "deploy", "build/**"]
+  pull_request:
+
+# 같은 ref에 새 푸시가 오면 진행 중 실행을 취소(중복 비용 절감).
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    name: gates (typecheck · lint · build · test)
+    runs-on: ubuntu-latest
+    env:
+      MOCK_LLM: "1" # 키 없이 목 분기 — 외부 서비스/시크릿 불필요
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run gates
+        run: bash scripts/gates.sh
+
+  e2e:
+    name: e2e (Playwright 핵심흐름)
+    runs-on: ubuntu-latest
+    env:
+      MOCK_LLM: "1" # webServer(playwright.config.ts)가 목 분기로 기동 — 키 불필요
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: Run e2e
+        run: npx playwright test

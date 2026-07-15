@@ -1,0 +1,149 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.empty {
+  margin: 0;
+  padding: 10px 4px;
+  font-size: 12.5px;
+  color: var(--faint);
+  text-align: center;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--input);
+  padding: 10px 11px;
+}
+.row[data-disabled="true"] {
+  opacity: 0.5;
+}
+.toggle {
+  margin-top: 2px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex: none;
+}
+.main {
+  flex: 1;
+  min-width: 0;
+}
+.label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+.value {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+  word-break: break-word;
+}
+.editFields {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.labelInput,
+.valueInput {
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--bg2);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 8px;
+  outline: none;
+}
+.labelInput {
+  font-size: 11.5px;
+}
+.labelInput:focus-visible,
+.valueInput:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: none;
+}
+.miniBtn {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--input);
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: color 0.12s;
+}
+.miniBtn:hover {
+  color: var(--text);
+}
+.miniDanger:hover {
+  color: var(--error);
+}
+.miniBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.addRow {
+  display: flex;
+  gap: 7px;
+}
+.addInput {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--input);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  padding: 9px 12px;
+  outline: none;
+}
+.addInput:focus-visible {
+  border-color: var(--accent);
+}
+.addBtn {
+  width: 38px;
+  flex: none;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--input);
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.addBtn:hover:not(:disabled) {
+  background: var(--panel2);
+}
+.addBtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.addBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

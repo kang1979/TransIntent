@@ -1,0 +1,18 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+.vercel
+
+# 서브에이전트 런타임 메모리(커밋 제외)
+.claude/agent-memory/
+
+# Playwright MCP 세션 로그
+.playwright-mcp/
+
+# Playwright e2e 산출물
+/test-results/
+/playwright-report/
